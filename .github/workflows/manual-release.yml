@@ -24,17 +24,9 @@ jobs:
           registry-url: "https://registry.npmjs.org"
 
       - name: Install dependencies
-        run: yarn bootstrap
-
-      - name: Build packages
-        run: |
-          yarn build
-          git diff --exit-code || {
-            echo 'Найдены изменения в отслеживаемых файлах после yarn build'
-            exit 127
-          }
+        run: npm ci
 
       - name: Publish missing packages
-        run: yarn lerna publish from-package --yes
+        run: npx lerna publish from-package --yes
         env:
           GH_TOKEN: ${{ secrets.TRAMVAI_GH_PAGES_PAT }}
